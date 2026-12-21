@@ -6355,6 +6355,7 @@ document.addEventListener('click',e=>{
 });
 
 function chrome(){
+  document.body.classList.toggle('va-home-view', view==='home');
   const drill = view==='drill';
   const aux = view==='dict'||view==='hv'||view==='aicourse'||view==='shadow'||view==='word'||view==='lib';
   const showQuizBar = isQuizActive() && idx < order.length;
@@ -6383,7 +6384,6 @@ function chrome(){
 
 function updateTopPills(force){
   const quiz = isQuizActive();
-  const curRate = getEffectiveRate();
   let okPct = -1, wrongCnt = 0;
   if(!quiz){
     const sKey = `${hist.length}|${hist[0]?hist[0].ts:0}|${Object.keys(srsMap).length}`;
@@ -6395,26 +6395,18 @@ function updateTopPills(force){
     okPct = _statOkPct;
     wrongCnt = _statWrongCnt;
   }
+  if(topPopOpen==='audio') topPopOpen='';
   const curTheme=VA_THEME.getResolved(), curThemeMode=VA_THEME.getMode();
-  const sig = `${quiz?1:0}|${curRate}|${ttsSlow?1:0}|${ttsSlowRate}|${okPct}|${wrongCnt}|${topPopOpen}|${curTheme}|${curThemeMode}`;
+  const sig = `${quiz?1:0}|${okPct}|${wrongCnt}|${topPopOpen}|${curTheme}|${curThemeMode}`;
   if(!force && sig === _lastPillsSig) return;
   _lastPillsSig = sig;
 
-  const audioOn = ttsSlow || topPopOpen==='audio';
   const themeBtn=`<button type="button" class="pill va-theme-btn" id="themeToggleBtn" title="${curTheme==='dark'?'切换浅色模式':'切换夜间模式'}" aria-label="${curTheme==='dark'?'切换浅色模式':'切换夜间模式'}">${vaIcon(curTheme==='dark'?'sun':'moon',15,curTheme==='dark'?'浅色模式':'夜间模式')}</button>`;
-  const audioBtn=`<button type="button" class="pill ${audioOn?'is-on':''}" id="rateMenuBtn" title="语速与慢速跟读设置">${ttsSlow?vaIcon('turtle',14,'慢速'):vaIcon('volume',14,'语速')}<span>${curRate}x ▾</span></button>`;
   const moreBtn=!quiz
     ? `<button type="button" class="pill ${topPopOpen==='more'?'is-on':''}" id="moreMenuBtn" title="学习进度与快捷操作">${wrongCnt?`错 <span class="pdot">${wrongCnt}</span>`:'进度 ▾'}</button>`
     : '';
-  $('topPills').innerHTML = themeBtn + audioBtn + moreBtn;
+  $('topPills').innerHTML = themeBtn + moreBtn;
   const tb=$('themeToggleBtn'); if(tb) tb.onclick=e=>{ e.stopPropagation(); VA_THEME.toggle(); };
-  const rb=$('rateMenuBtn');
-  if(rb) rb.onclick=e=>{
-    e.stopPropagation();
-    topPopOpen = (topPopOpen==='audio') ? '' : 'audio';
-    updateTopPills(true);
-    renderTopPopover();
-  };
   const mb=$('moreMenuBtn');
   if(mb) mb.onclick=e=>{
     e.stopPropagation();
@@ -7214,6 +7206,7 @@ function nav(v, opt){
 
 window.addEventListener('load', _prewarmPrimaryTabs, {once:true});
 function renderHome(){
+  document.body.classList.add('va-home-view');
   $('lessonName').textContent='越词斩 · 越南语 A1';
   $('kicker').textContent='今日学习 · 第 1–18 课';
   $('prompt').textContent='今天练点啥？';
@@ -7233,11 +7226,13 @@ function renderHome(){
   const curLessonPool=lesson===0?QS:QS.filter(q=>q.l===lesson);
   const doneKeys=new Set(hist.filter(h=>h.ok).map(h=>qKey(h)));
   const curLessonLeft=curLessonPool.filter(q=>!doneKeys.has(qKey(q))).length;
+  const curLessonDone=Math.max(0, curLessonPool.length - curLessonLeft);
   const hvLearnt=hvTotalLearned();
   const aiDone=AI_LESSONS.filter(l=>lessonScore(l[0])).length;
 
+  const hasSaved=!!(savedSession && savedSession.order && savedSession.order.length);
   let stopLine='';
-  if(savedSession && savedSession.order && savedSession.order.length){
+  if(hasSaved){
     const leftInSess=Math.max(1, savedSession.order.length - (savedSession.idx||0));
     stopLine=`上次停在：<b>${esc(savedSession.label||'上次练习')}</b> · 第 ${(savedSession.idx||0)+1}/${savedSession.order.length} 题（还剩 <b>${leftInSess}</b> 题）`;
   }else{
@@ -7247,14 +7242,16 @@ function renderHome(){
   const svgIc={
     search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     book:'<svg viewBox="0 0 24 24"><path d="M4 6h7v13H4zM13 6h7v13h-7z"/></svg>',
+    gram:'<svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
     ear:'<svg viewBox="0 0 24 24"><path d="M6 12a6 6 0 1 1 12 0c0 4-3 5-3 8a2 2 0 0 1-4 0"/><path d="M10 12a2 2 0 1 1 4 0"/></svg>',
     num:'<svg viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>',
     mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
     hist:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
   };
 
+  /* 必修 2：搜索占位缩短，390px 零截断；完整保留 homeDictQ / homeDictGo / homeDictDrop */
   const dictBox=`<div class="dict-bar dict-hero" id="homeDictWrap"><span class="di">${svgIc.search}</span>
-      <input id="homeDictQ" placeholder="查中越词典（支持中文/无声调越语）" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="homeDictQ" placeholder="查词：中文 / 越南语无声调" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button type="button" class="spk" id="homeDictGo">查词</button>
       <div class="dict-drop" id="homeDictDrop" hidden></div></div>`;
 
@@ -7262,16 +7259,17 @@ function renderHome(){
     ? `今日 ${today.total} 题 · ${Math.round(today.ok/today.total*100)}%`
     : '今日待开始';
 
-  const actsHtml = savedSession
+  /* 单主行动状态机：只留一个全宽大蓝主按钮（act-pri），其余降次级 */
+  const actsHtml = hasSaved
     ? `<button type="button" id="homeResumeBtn" class="btn-soft act-pri act-full">继续上次练习</button>
-       <button type="button" id="homeDaily5Btn" class="btn-soft btn-ok">今日 5 句</button>
+       <button type="button" id="homeDaily5Btn" class="btn-soft">今日 5 句</button>
        ${wrongDueCnt
          ? `<button type="button" id="homeDueWrongBtn" class="btn-soft btn-accent">到期错题（${wrongDueCnt}）</button>`
          : `<button type="button" id="homeReviewBtn" class="btn-soft">复习巩固</button>`}`
-    : `<button type="button" id="homeDaily5Btn" class="btn-soft act-pri">开始今日 5 句</button>
+    : `<button type="button" id="homeDaily5Btn" class="btn-soft act-pri act-full">开始今日 5 句</button>
        ${wrongDueCnt
-         ? `<button type="button" id="homeDueWrongBtn" class="btn-soft btn-accent">到期错题（${wrongDueCnt}）</button>`
-         : `<button type="button" id="homeReviewBtn" class="btn-soft btn-ok">复习巩固</button>`}`;
+         ? `<button type="button" id="homeDueWrongBtn" class="btn-soft btn-accent act-full">到期错题（${wrongDueCnt}）</button>`
+         : `<button type="button" id="homeReviewBtn" class="btn-soft act-full">复习巩固</button>`}`;
 
   const todayCardHtml=`<div class="today-card">
     <div class="today-top">
@@ -7281,22 +7279,71 @@ function renderHome(){
     <div id="homeVoiceRow" style="margin-top:6px"></div>
     <div class="today-meta">${stopLine}</div>
     <div class="today-kpis">
-      <div class="today-kpi"><b style="color:${wrongDueCnt?'var(--bad)':'var(--ink)'}">${wrongDueCnt}</b><span>到期错题</span></div>
+      <div class="today-kpi"><b class="${wrongDueCnt?'is-due':''}">${wrongDueCnt}</b><span>到期错题</span></div>
       <div class="today-kpi"><b>${hvLearnt}/${HV_WORDS.length}</b><span>汉越词已学</span></div>
       <div class="today-kpi"><b>${aiDone}/${AI_LESSONS.length}</b><span>AI 课已测</span></div>
     </div>
     <div class="today-acts">${actsHtml}</div>
   </div>`;
 
-  const libCardHtml=`<button type="button" class="ui-list-card is-featured" id="homeLibEntry">
-    <span class="ui-ic">${svgIc.book}</span>
-    <span class="ui-lbody">
-      <span class="ui-ltop"><span class="ui-ltitle">扩展课程</span><span class="ui-lbadge" id="homeExtBadge">${window.VA_EXT_COURSE&&window.VA_EXT_COURSE.getIndex()?'共 '+window.VA_EXT_COURSE.getStats().total+' 词':'A1–C1'}</span></span>
-      <span class="ui-ldesc">等级词书 · 主题分类 · 场景练习 · 独立扩展词库</span>
+  /* 必修 1：扩展课程五张真封面横排橱窗（优先读 ext-index，冷启动兜底 exact 路径，日/夜双套 SVG 同步切换） */
+  const fallbackCovers=[
+    {id:'A1',l:'assets/covers/ext-a1.e277a283.svg',d:'assets/covers/ext-a1-dark.4a14c64a.svg'},
+    {id:'A2',l:'assets/covers/ext-a2.5ba1f3c6.svg',d:'assets/covers/ext-a2-dark.02eda6e6.svg'},
+    {id:'B1',l:'assets/covers/ext-b1.0686d476.svg',d:'assets/covers/ext-b1-dark.e46c6527.svg'},
+    {id:'B2',l:'assets/covers/ext-b2.e5c0d24f.svg',d:'assets/covers/ext-b2-dark.0368ac57.svg'},
+    {id:'C1',l:'assets/covers/ext-c1.3a0d127a.svg',d:'assets/covers/ext-c1-dark.d50bd0ce.svg'}
+  ];
+  const extIdx=window.VA_EXT_COURSE&&window.VA_EXT_COURSE.getIndex?window.VA_EXT_COURSE.getIndex():null;
+  const extCovers=(extIdx&&Array.isArray(extIdx.levels)&&extIdx.levels.length>=5)
+    ? extIdx.levels.slice(0,5).map((lv,i)=>({
+        id:lv.id||fallbackCovers[i].id,
+        l:lv.cover||fallbackCovers[i].l,
+        d:lv.coverDark||fallbackCovers[i].d
+      }))
+    : fallbackCovers;
+  const extBadgeText=(extIdx&&window.VA_EXT_COURSE.getStats)?'共 '+window.VA_EXT_COURSE.getStats().total+' 词':'A1–C1';
+
+  const libCardHtml=`<div class="vh-sec"><h2>核心课程</h2><span>分级书架与主线精学</span></div>
+  <button type="button" class="vh-ext-card" id="homeLibEntry">
+    <span class="vh-ext-head">
+      <span class="vh-ext-title">扩展课程</span>
+      <span class="vh-ext-meta"><span id="homeExtBadge">${extBadgeText}</span><span>›</span></span>
     </span>
-    <span class="ui-arr">›</span>
+    <span class="vh-ext-desc">A1–C1 分级词书 · 主题分类 · 场景练习 · 独立扩展词库</span>
+    <span class="vh-covers" aria-hidden="true">${extCovers.map(c=>`<span class="vh-cov">
+      <img class="vh-cov-l" src="${esc(c.l)}" alt="${esc(c.id)}" loading="lazy" decoding="async">
+      <img class="vh-cov-d" src="${esc(c.d)}" alt="${esc(c.id)}" loading="lazy" decoding="async">
+    </span>`).join('')}</span>
   </button>`;
 
+  /* 河大课程 & 系统语法整纸双行入口 */
+  const coreSheetHtml=`<div class="vh-sheet">
+    <button type="button" class="vh-sheet-row" id="homeHanuEntry">
+      <span class="vh-sheet-ic">${svgIc.book}</span>
+      <span class="vh-sheet-body">
+        <span class="vh-sheet-top">
+          <span class="vh-sheet-title">河内大学课程</span>
+          <span class="vh-sheet-meta">${lesson===0?'全部 18 课':'Bài '+lesson} · ${curLessonDone}/${curLessonPool.length} 句</span>
+        </span>
+        <span class="vh-sheet-desc">《越南语实用教程》Bài 1–18 主线句型与随练</span>
+      </span>
+      <span class="vh-sheet-arr">›</span>
+    </button>
+    <button type="button" class="vh-sheet-row" id="homeGramEntry">
+      <span class="vh-sheet-ic is-blue">${svgIc.gram}</span>
+      <span class="vh-sheet-body">
+        <span class="vh-sheet-top">
+          <span class="vh-sheet-title">系统语法</span>
+          <span class="vh-sheet-meta">Bài 1–17 · ${GRAMMAR.length} 条</span>
+        </span>
+        <span class="vh-sheet-desc">教材句型公式、词序拆解与一问一答河内音朗读</span>
+      </span>
+      <span class="vh-sheet-arr">›</span>
+    </button>
+  </div>`;
+
+  /* 高频专项四项：保持各自唯一标签（绝不重复「听力跟读」），完整保留 data-qi 与真实计数 */
   const quickItems=[
     {v:'drill',m:'listen',ic:svgIc.ear,t:'听力盲听',tag:listenDone?`已练 ${listenDone}`:`${LISTEN_POOL.length} 句`,d:'听句子选中文意思，支持慢速回放'},
     {v:'drill',m:'number',ic:svgIc.num,t:'数字专项',tag:numDone?`已练 ${numDone}`:'5 类题',d:'数字 · 日期 · 时间 · 价钱 · 电话'},
@@ -7304,7 +7351,7 @@ function renderHome(){
     {v:'drill',m:'history',ic:svgIc.hist,t:'回看与错题',tag:wrongDueCnt?`到期 ${wrongDueCnt}`:`共 ${wrongAllCnt} 错`,due:!!wrongDueCnt,d:'1/3/7 天间隔复习与刷题讲解'}
   ];
 
-  const quickGridHtml=`<div class="sect-h"><span>高频专项</span></div>
+  const quickGridHtml=`<div class="vh-sec"><h2>高频专项</h2><span>听、算、读与错题复盘</span></div>
     <div class="ui-grid2">${quickItems.map((it,i)=>`<button type="button" class="ui-grid-card" data-qi="${i}">
       <div class="ui-gtop">
         <span class="ui-gic">${it.ic}</span>
@@ -7316,7 +7363,7 @@ function renderHome(){
       </div>
     </button>`).join('')}</div>`;
 
-  $('stage').innerHTML = dictBox + todayCardHtml + libCardHtml + quickGridHtml;
+  $('stage').innerHTML = `<div class="vh-home">${dictBox}${todayCardHtml}${libCardHtml}${coreSheetHtml}${quickGridHtml}</div>`;
 
   wireHomeDict();
   const hrb=$('homeResumeBtn'); if(hrb) hrb.onclick=resumeSavedSession;
@@ -7328,11 +7375,14 @@ function renderHome(){
     else { auxReturnTab='home'; hvGrp=hvNewGroup(); hvTab='practice'; view='hv'; mode='hv'; renderChips(); renderHvView(); setTab('home'); chrome(); }
   };
   const libe=$('homeLibEntry'); if(libe) libe.onclick=()=>{ if(window.VA_EXT_COURSE) window.VA_EXT_COURSE.open(); else window.__vaOpenExtCourse(); };
+  const hanue=$('homeHanuEntry'); if(hanue) hanue.onclick=()=>nav('drill',{mode:'sentence'});
+  const grame=$('homeGramEntry'); if(grame) grame.onclick=()=>nav('gram');
   $('stage').querySelectorAll('[data-qi]').forEach(el=>{
     const it=quickItems[+el.dataset.qi];
     el.onclick=()=>nav(it.v, it.m?{mode:it.m}:undefined);
   });
 }
+
 
 function renderMine(){
   $('lessonName').textContent='我的';
@@ -7343,15 +7393,23 @@ function renderMine(){
   $('pbar').style.width='0%';
   $('chips').innerHTML='';
   const okAll=hist.filter(h=>h.ok).length, bad=hist.length-okAll;
+  let extMastered=0;
+  try{ const ep=JSON.parse(localStorage.getItem('yuecizhan.ext.v1.progress')||'null');
+    if(ep&&ep.mastered&&typeof ep.mastered==='object') extMastered=Object.keys(ep.mastered).filter(k=>ep.mastered[k]).length;
+  }catch(e){}
   const srsStMine=getSrsStats(), wrongCnt=srsStMine.all.length;
   const savedProvs=Object.keys(AI_PROVIDERS).filter(p=>!!getProviderKey(p)).map(p=>AI_PROVIDERS[p].name);
   const hasKey=savedProvs.length>0;
   $('stage').innerHTML=`
     <div class="statgrid">
-      <div class="statbox"><b>${hist.length}</b><span>刷题记录</span></div>
+      <div class="statbox"><b>${hist.length}</b><span>河大刷题</span></div>
       <div class="statbox"><b style="color:#2FBF74">${okAll}</b><span>答对</span></div>
       <div class="statbox"><b style="color:#F2555A">${bad}</b><span>答错</span></div>
       <div class="statbox"><b>${VOCAB.length}</b><span>生词总量</span></div>
+    </div>
+    <div class="panel" style="margin-top:13px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13.5px;color:var(--ink2)">扩展课程已掌握（与河大分开统计）</span>
+      <b style="font-size:20px;color:var(--ink)">${extMastered} 词</b>
     </div>
     <div class="panel" style="margin-top:13px">
       <p class="lb"><span>外观主题</span><span style="font-size:12px;color:var(--ink3)">当前：${VA_THEME.getMode()==='system'?'跟随系统（'+(VA_THEME.getResolved()==='dark'?'夜间':'浅色')+'）':(VA_THEME.getResolved()==='dark'?'手动夜间':'手动浅色')}</span></p>
@@ -15185,5 +15243,716 @@ html[data-theme="dark"] .va-src-both { background: rgba(245, 158, 11, 0.22); col
 <!-- VA_HANOI_LESSON_VOCAB_END -->
 
 <script src="ext-course.36039a5d.js" defer></script>
+<!-- VA_HOME_EDITORIAL_START -->
+<style id="va-home-editorial">
+/* =====================================================================
+   越词斩主页 · 河内静物书店视觉语言（作用域严格限定 body.va-home-view）
+   - 日间冷灰米纸 #F2F1EC / 宣纸面 #FAF9F5；夜间墨石炭 #121416 / #191C1F
+   - 矿物低饱和色板 + 保留蓝色主按钮与选中态；零发光 / 零模糊 / 零彩虹
+   - 不碰 #tabbar / 词书 / 语法 / 刷题 / 扩展页冻结区
+   ===================================================================== */
+:root{
+  --vh-bg:#F2F1EC;
+  --vh-surface:#FAF9F5;
+  --vh-soft:#ECEAE2;
+  --vh-press:#E5E3DA;
+  --vh-ink:#1B2226;
+  --vh-ink2:#4D585E;
+  --vh-ink3:#647076;
+  --vh-line:rgba(27,34,38,.095);
+  --vh-line-strong:rgba(27,34,38,.16);
+  --vh-blue:#235284;
+  --vh-blue-press:#1B426B;
+  --vh-blue-soft:#E5EEF7;
+  --vh-blue-bd:rgba(35,82,132,.26);
+  --vh-blue-ink:#1E4875;
+  --vh-teal:#2E6866;
+  --vh-teal-soft:#E3EFEF;
+  --vh-ochre:#96503D;
+  --vh-ochre-soft:#F3E6E1;
+  --vh-serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;
+  --vh-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB",sans-serif;
+  --vh-r:12px;
+  --vh-r-ctrl:10px;
+  --vh-ease:cubic-bezier(.22,1,.36,1);
+}
+
+html[data-theme="dark"]{
+  --vh-bg:#121416;
+  --vh-surface:#191C1F;
+  --vh-soft:#212529;
+  --vh-press:#272C31;
+  --vh-ink:#ECEAE2;
+  --vh-ink2:#A4AEB3;
+  --vh-ink3:#828D93;
+  --vh-line:rgba(236,234,226,.095);
+  --vh-line-strong:rgba(236,234,226,.17);
+  --vh-blue:#2D649E;
+  --vh-blue-press:#245283;
+  --vh-blue-soft:#1D2E40;
+  --vh-blue-bd:rgba(134,183,232,.34);
+  --vh-blue-ink:#8EC0F0;
+  --vh-teal:#72B0AC;
+  --vh-teal-soft:#1C2D2D;
+  --vh-ochre:#D68C75;
+  --vh-ochre-soft:#2E201C;
+}
+
+/* 1) 主页画布与顶栏（仅 body.va-home-view 生效，切走其他 tab 立即复原） */
+body.va-home-view,
+body.va-home-view #stage-wrap,
+body.va-home-view .tab-pane[data-pane="home"]{
+  background:var(--vh-bg) !important;
+  color:var(--vh-ink) !important;
+  font-family:var(--vh-sans);
+}
+html[data-theme="dark"] body.va-home-view,
+html[data-theme="dark"] body.va-home-view #stage-wrap,
+html[data-theme="dark"] body.va-home-view .tab-pane[data-pane="home"]{
+  background:var(--vh-bg) !important;
+  color:var(--vh-ink) !important;
+}
+
+/* 底部防透字垫层仅对齐主页底色，#tabbar 本体结构/样式零触碰 */
+body.va-home-view #bottomVeil{
+  background:linear-gradient(to top,var(--vh-bg) 56%,rgba(242,241,236,.94) 78%,rgba(242,241,236,0) 100%) !important;
+}
+html[data-theme="dark"] body.va-home-view #bottomVeil{
+  background:linear-gradient(to top,var(--vh-bg) 56%,rgba(18,20,22,.94) 78%,rgba(18,20,22,0) 100%) !important;
+}
+
+/* 顶栏实色纸面 + 松石青书店印章 + 编辑衬线报头 */
+body.va-home-view .top{
+  background:var(--vh-bg) !important;
+  border-bottom:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+}
+body.va-home-view .avatar{
+  background:var(--vh-teal) !important;
+  color:#FAF9F5 !important;
+  border:0 !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+  font-family:var(--vh-serif);
+  font-size:16px !important;
+  font-weight:700 !important;
+}
+html[data-theme="dark"] body.va-home-view .avatar{
+  background:#264E4D !important;
+  color:#ECEAE2 !important;
+  border:1px solid rgba(114,176,172,.30) !important;
+}
+body.va-home-view .eyebrow{
+  font-family:var(--vh-serif);
+  font-size:17px !important;
+  font-weight:700 !important;
+  letter-spacing:-.015em;
+  color:var(--vh-ink) !important;
+}
+body.va-home-view .pill{
+  height:34px !important;
+  border-radius:var(--vh-r-ctrl) !important;
+  background:var(--vh-surface) !important;
+  border:1px solid var(--vh-line-strong) !important;
+  color:var(--vh-ink2) !important;
+  box-shadow:none !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+}
+body.va-home-view .pill.va-theme-btn{
+  width:34px !important;
+}
+body.va-home-view .pill.is-on{
+  background:var(--vh-blue-soft) !important;
+  border-color:var(--vh-blue-bd) !important;
+  color:var(--vh-blue-ink) !important;
+}
+body.va-home-view .pill .pdot{
+  background:var(--vh-ochre-soft) !important;
+  color:var(--vh-ochre) !important;
+}
+body.va-home-view .top-pop{
+  background:var(--vh-surface) !important;
+  border:1px solid var(--vh-line-strong) !important;
+  border-radius:var(--vh-r) !important;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,.18) !important;
+}
+html[data-theme="dark"] body.va-home-view .top-pop{
+  box-shadow:0 16px 34px rgba(0,0,0,.65) !important;
+}
+
+/* 主页标题区：收掉装饰 eyebrow 点，编辑衬线直接起题 */
+body.va-home-view main > .kicker{
+  display:none !important;
+}
+body.va-home-view main > .prompt-row{
+  margin-top:14px;
+}
+body.va-home-view main > .prompt-row .prompt{
+  font-family:var(--vh-serif);
+  font-size:22px !important;
+  font-weight:700 !important;
+  letter-spacing:-.02em;
+  line-height:1.28 !important;
+  color:var(--vh-ink) !important;
+}
+body.va-home-view main > .sub{
+  font-size:13px !important;
+  color:var(--vh-ink3) !important;
+  margin:4px 0 12px !important;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 2) 多轮口语入口（#vaOralEntry 由 VA_ORAL 动态插在 home 首位，保留原 webp 头像） */
+html body.va-home-view #vaOralEntry,
+html #vaOralEntry{
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  background-image:none !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+  color:var(--vh-ink) !important;
+  margin-top:0 !important;
+  margin-bottom:12px !important;
+  transition:transform 160ms var(--vh-ease),background-color 160ms ease,border-color 160ms ease !important;
+}
+html body.va-home-view #vaOralEntry:active{
+  transform:scale(.986);
+  background:var(--vh-press) !important;
+}
+html body.va-home-view #vaOralEntry img{
+  border:1px solid var(--vh-line-strong) !important;
+  box-shadow:none !important;
+  background:var(--vh-soft) !important;
+}
+/* 已知小修：#vaOralEntry 夜间样式跟随，零白卡零亮斑，头像细描边 */
+html[data-theme="dark"] #vaOralEntry{
+  background:var(--vh-surface) !important;
+  background-image:none !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+  color:var(--vh-ink) !important;
+}
+html[data-theme="dark"] #vaOralEntry:active{
+  background:var(--vh-press) !important;
+}
+html[data-theme="dark"] #vaOralEntry img{
+  border:1.5px solid rgba(236,234,226,.24) !important;
+  background:var(--vh-soft) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] #vaOralEntry b,
+html[data-theme="dark"] #vaOralEntry strong,
+html[data-theme="dark"] #vaOralEntry .title,
+html[data-theme="dark"] #vaOralEntry .oral-t{
+  color:var(--vh-ink) !important;
+}
+html[data-theme="dark"] #vaOralEntry small,
+html[data-theme="dark"] #vaOralEntry p,
+html[data-theme="dark"] #vaOralEntry .sub,
+html[data-theme="dark"] #vaOralEntry .desc,
+html[data-theme="dark"] #vaOralEntry .oral-d{
+  color:var(--vh-ink2) !important;
+}
+html[data-theme="dark"] #vaOralEntry :is(.tag,.badge,.pill,.oral-tag){
+  background:var(--vh-teal-soft) !important;
+  color:var(--vh-teal) !important;
+  border-color:transparent !important;
+}
+
+/* 3) 主页中越词典搜索栏（390px 占位零截断） */
+.vh-home .dict-bar.dict-hero{
+  margin:0 0 14px !important;
+  height:48px !important;
+  padding:5px 6px 5px 13px !important;
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  border:1px solid var(--vh-line-strong) !important;
+  box-shadow:none !important;
+  transition:border-color 160ms ease !important;
+}
+.vh-home .dict-bar.dict-hero:focus-within{
+  border-color:var(--vh-blue) !important;
+  box-shadow:none !important;
+}
+.vh-home .dict-bar.dict-hero .di{
+  color:var(--vh-ink3) !important;
+}
+.vh-home .dict-bar.dict-hero input{
+  font-size:14px !important;
+  color:var(--vh-ink) !important;
+}
+.vh-home .dict-bar.dict-hero input::placeholder{
+  color:var(--vh-ink3) !important;
+}
+.vh-home .dict-bar.dict-hero .spk{
+  height:34px !important;
+  padding:0 13px !important;
+  border-radius:8px !important;
+  background:var(--vh-blue-soft) !important;
+  color:var(--vh-blue-ink) !important;
+  border:1px solid var(--vh-blue-bd) !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  box-shadow:none !important;
+}
+.vh-home .dict-drop{
+  top:calc(100% + 6px) !important;
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  border:1px solid var(--vh-line-strong) !important;
+  box-shadow:0 14px 28px -10px rgba(0,0,0,.16) !important;
+}
+html[data-theme="dark"] .vh-home .dict-drop{
+  box-shadow:0 16px 34px rgba(0,0,0,.68) !important;
+}
+.vh-home .dict-item{
+  border-bottom:1px solid var(--vh-line) !important;
+}
+.vh-home .dict-more{
+  background:var(--vh-soft) !important;
+  color:var(--vh-blue-ink) !important;
+  border-top:1px solid var(--vh-line) !important;
+}
+
+/* 4) 今日学习书桌主卡（单大蓝主行动 + 账簿细线分层，拒绝卡片套卡片） */
+.vh-home .today-card{
+  margin:0 0 18px !important;
+  padding:16px !important;
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  background-image:none !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+}
+.vh-home .today-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+}
+.vh-home .today-badge{
+  font-family:var(--vh-serif);
+  font-size:16px !important;
+  font-weight:700 !important;
+  color:var(--vh-ink) !important;
+}
+.vh-home .today-badge::before{
+  display:none !important;
+}
+.vh-home .today-chip{
+  height:auto !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--vh-teal) !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  font-variant-numeric:tabular-nums;
+}
+.vh-home .today-meta{
+  font-size:14px !important;
+  color:var(--vh-ink2) !important;
+  line-height:1.55 !important;
+  margin-top:8px !important;
+}
+.vh-home .today-meta b{
+  color:var(--vh-ink) !important;
+  font-weight:650;
+}
+.vh-home .today-kpis{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0 !important;
+  margin-top:14px !important;
+  padding-top:12px;
+  border-top:1px solid var(--vh-line);
+}
+.vh-home .today-kpi{
+  background:transparent !important;
+  border-radius:0 !important;
+  padding:0 8px !important;
+  border-right:1px solid var(--vh-line);
+}
+.vh-home .today-kpi:first-child{padding-left:0 !important}
+.vh-home .today-kpi:last-child{border-right:0;padding-right:0 !important}
+.vh-home .today-kpi b{
+  font-size:16px !important;
+  font-weight:700 !important;
+  color:var(--vh-ink);
+  font-variant-numeric:tabular-nums;
+}
+.vh-home .today-kpi b.is-due{
+  color:var(--vh-ochre) !important;
+}
+.vh-home .today-kpi span{
+  font-size:13px !important;
+  color:var(--vh-ink3) !important;
+  margin-top:2px !important;
+}
+
+/* 主行动区：只留 1 个大蓝主按钮（act-pri），其余降为静物纸面次级按钮 */
+.vh-home .today-acts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px !important;
+  margin-top:14px !important;
+}
+.vh-home .today-acts .btn-soft{
+  height:42px !important;
+  border-radius:var(--vh-r-ctrl) !important;
+  background:var(--vh-soft) !important;
+  color:var(--vh-ink) !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  transition:transform 160ms var(--vh-ease),background-color 160ms ease !important;
+}
+.vh-home .today-acts .btn-soft:active{
+  transform:scale(.975);
+  background:var(--vh-press) !important;
+}
+.vh-home .today-acts .btn-soft.act-full{
+  grid-column:1 / -1;
+}
+.vh-home .today-acts .btn-soft.act-pri,
+.vh-home #homeResumeBtn.btn-soft.act-pri,
+.vh-home #homeDaily5Btn.btn-soft.act-pri{
+  height:46px !important;
+  background:var(--vh-blue) !important;
+  color:#FFFFFF !important;
+  border:1px solid var(--vh-blue) !important;
+  box-shadow:none !important;
+  font-size:16px !important;
+  font-weight:650 !important;
+}
+.vh-home .today-acts .btn-soft.act-pri:active{
+  background:var(--vh-blue-press) !important;
+}
+.vh-home .today-acts .btn-soft.btn-accent{
+  background:var(--vh-ochre-soft) !important;
+  color:var(--vh-ochre) !important;
+  border-color:transparent !important;
+}
+
+/* 5) 编辑式分组标题（衬线 H2 + 细底线） */
+.vh-home .vh-sec{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin:22px 0 10px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--vh-line);
+}
+.vh-home .vh-sec h2{
+  margin:0;
+  font-family:var(--vh-serif);
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  color:var(--vh-ink);
+}
+.vh-home .vh-sec span{
+  font-size:13px;
+  color:var(--vh-ink3);
+}
+
+/* 6) 扩展课程主卡 + 五张真封面横排橱窗（日/夜双套 SVG 随 data-theme 切换） */
+.vh-home #homeLibEntry.vh-ext-card{
+  display:block !important;
+  width:100%;
+  padding:14px 15px 15px !important;
+  margin:0 0 10px !important;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  background-image:none !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+  color:var(--vh-ink) !important;
+  transition:transform 160ms var(--vh-ease),border-color 160ms ease !important;
+}
+.vh-home #homeLibEntry.vh-ext-card:active{
+  transform:scale(.986);
+  border-color:var(--vh-line-strong) !important;
+}
+.vh-ext-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+}
+.vh-ext-title{
+  font-family:var(--vh-serif);
+  font-size:16px;
+  font-weight:700;
+  color:var(--vh-ink);
+  line-height:1.3;
+}
+.vh-ext-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--vh-blue-ink);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.vh-ext-desc{
+  display:block;
+  margin-top:4px;
+  font-size:13px;
+  color:var(--vh-ink2);
+  line-height:1.45;
+}
+.vh-covers{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+  margin-top:12px;
+}
+.vh-cov{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:3 / 4;
+  border-radius:6px;
+  overflow:hidden;
+  background:var(--vh-soft);
+  border:1px solid var(--vh-line);
+}
+.vh-cov img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+.vh-cov .vh-cov-d{display:none}
+html[data-theme="dark"] .vh-cov .vh-cov-l{display:none}
+html[data-theme="dark"] .vh-cov .vh-cov-d{display:block}
+
+/* 7) 河内大学课程 & 系统语法（整纸双行目录卡） */
+.vh-sheet{
+  background:var(--vh-surface);
+  border:1px solid var(--vh-line);
+  border-radius:var(--vh-r);
+  overflow:hidden;
+}
+.vh-sheet-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  min-height:68px;
+  padding:13px 15px;
+  border:0;
+  border-bottom:1px solid var(--vh-line);
+  background:transparent;
+  color:var(--vh-ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:background-color 150ms ease;
+}
+.vh-sheet-row:last-child{border-bottom:0}
+.vh-sheet-row:active{background:var(--vh-press)}
+.vh-sheet-ic{
+  width:36px;
+  height:36px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  background:var(--vh-teal-soft);
+  color:var(--vh-teal);
+}
+.vh-sheet-ic.is-blue{
+  background:var(--vh-blue-soft);
+  color:var(--vh-blue-ink);
+}
+.vh-sheet-ic svg{
+  width:18px;
+  height:18px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.85;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.vh-sheet-body{flex:1;min-width:0}
+.vh-sheet-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+}
+.vh-sheet-title{
+  font-family:var(--vh-serif);
+  font-size:16px;
+  font-weight:700;
+  color:var(--vh-ink);
+  line-height:1.3;
+}
+.vh-sheet-meta{
+  font-size:13px;
+  color:var(--vh-ink3);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.vh-sheet-desc{
+  display:block;
+  margin-top:3px;
+  font-size:13px;
+  color:var(--vh-ink2);
+  line-height:1.45;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.vh-sheet-arr{
+  flex:none;
+  color:var(--vh-ink3);
+  font-size:18px;
+  line-height:1;
+}
+
+/* 8) 高频专项四项（2x2 书店目录卡，保留 data-qi 与真实计数） */
+.vh-home .ui-grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px !important;
+}
+.vh-home .ui-grid-card{
+  min-height:100px !important;
+  padding:14px 13px 13px !important;
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  background-image:none !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+  transition:transform 160ms var(--vh-ease),background-color 160ms ease !important;
+}
+.vh-home .ui-grid-card:active{
+  transform:scale(.975);
+  background:var(--vh-press) !important;
+}
+.vh-home .ui-gtop{
+  margin-bottom:10px !important;
+}
+.vh-home .ui-gic{
+  width:30px !important;
+  height:30px !important;
+  border-radius:8px !important;
+  background:var(--vh-teal-soft) !important;
+  color:var(--vh-teal) !important;
+}
+.vh-home .ui-gtag{
+  padding:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--vh-ink3) !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  font-variant-numeric:tabular-nums;
+}
+.vh-home .ui-gtag.is-due{
+  background:transparent !important;
+  color:var(--vh-ochre) !important;
+}
+.vh-home .ui-gtitle{
+  font-size:16px !important;
+  font-weight:650 !important;
+  color:var(--vh-ink) !important;
+  line-height:1.3 !important;
+}
+.vh-home .ui-gdesc{
+  font-size:13px !important;
+  color:var(--vh-ink2) !important;
+  margin-top:3px !important;
+  line-height:1.42 !important;
+}
+
+/* 9) final3 打回 4 项修复（补丁层注入覆盖，作用域 body.va-home-view） */
+/* 9.1 蓝横幅 dock 降级：继续/今日5句、盲听、错题/扩展主页已有替代（今日学习卡主按钮、专项盲听、到期错题按钮+扩展卡），
+   只保留主页无替代的默写与 AI 场景，改安静双格排字入口 */
+body.va-home-view .tab-pane[data-pane="home"] .va-quick-dock{
+  margin:0 0 12px !important;
+  gap:0 !important;
+}
+body.va-home-view .tab-pane[data-pane="home"] .va-continue-bar,
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn[data-va-go="listen"],
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn[data-va-go="wrong"]{
+  display:none !important;
+}
+body.va-home-view .tab-pane[data-pane="home"] .va-quick-grid{
+  grid-template-columns:1fr 1fr !important;
+  gap:8px !important;
+}
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn{
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:9px !important;
+  padding:10px 12px !important;
+  border-radius:var(--vh-r) !important;
+  background:var(--vh-surface) !important;
+  border:1px solid var(--vh-line) !important;
+  box-shadow:none !important;
+  text-align:left !important;
+}
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn:active{transform:scale(.98)}
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn .va-qic{
+  width:30px !important;
+  height:30px !important;
+  flex:none !important;
+  border-radius:8px !important;
+  background:var(--vh-teal-soft) !important;
+  color:var(--vh-teal) !important;
+}
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn b{
+  font-size:13.5px !important;
+  color:var(--vh-ink) !important;
+}
+body.va-home-view .tab-pane[data-pane="home"] .va-qbtn span{
+  font-size:11.5px !important;
+  color:var(--vh-ink3) !important;
+}
+/* 9.2 专项四卡去渐变空面板与错标签：藏补丁层注入的 .va-cover（含 .va-tag），
+   卡内真实标题本就唯一正确（听力盲听/数字专项/逐词跟读/回看与错题），纯排字 */
+body.va-home-view .vh-home .ui-grid-card .va-cover{
+  display:none !important;
+}
+body.va-home-view .vh-home .ui-grid-card .va-card-body{
+  padding:0 !important;
+  gap:0 !important;
+}
+/* 9.3 五封面橱窗完整展示：框对齐封面 800x400（2:1），contain 不裁母题，日夜切换不变 */
+body.va-home-view .vh-cov{
+  aspect-ratio:2 / 1 !important;
+}
+body.va-home-view .vh-cov img{
+  object-fit:contain !important;
+}
+/* 9.4 河大/语法行描述允许换行，不再单行截断 */
+body.va-home-view .vh-sheet-desc{
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .vh-home *,
+  body.va-home-view .pill,
+  html body.va-home-view #vaOralEntry{
+    transition:none !important;
+    animation:none !important;
+  }
+}
+</style>
+<!-- VA_HOME_EDITORIAL_END -->
 </body>
 </html>
