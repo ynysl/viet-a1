@@ -15189,7 +15189,16 @@ html[data-theme="dark"] .va-src-both { background: rgba(245, 158, 11, 0.22); col
     var clr = document.getElementById('hanoiSearchClr');
     if(clr) clr.onclick = function(){ query=''; renderPanel(); };
     stage.querySelectorAll('[data-hl]').forEach(function(b){
-      b.onclick = function(){ selLesson = +b.dataset.hl; query=''; renderPanel(); window.scrollTo(0,0); };
+      b.onclick = function(){ selLesson = +b.dataset.hl; query=''; renderPanel();
+        var sect = document.querySelector('#hanoiWordList .sect, #hanoiWordList .vgroup-hd');
+        var sticky = document.querySelector('#stage .va-sticky-search');
+        if(sect){
+          var topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--va-top-h')) || 56;
+          var stickyH = sticky ? sticky.offsetHeight : 0;
+          var y = Math.max(0, window.scrollY + sect.getBoundingClientRect().top - topH - stickyH - 8);
+          window.scrollTo(0, y);
+        }
+      };
     });
     stage.querySelectorAll('[data-hg]').forEach(function(b){
       b.onclick = function(){
@@ -16164,24 +16173,28 @@ body.va-home-view .vh-sheet-desc{
     });
   }
   window.__vaOpenHanuA2 = function(){ a2Mode = true; quiz = null; renderA2(); window.scrollTo(0,0); };
+  function ensureA2Entry(){
+    if(a2Mode || bookSubTab !== 'vocab') return;
+    var seg = document.getElementById('bookSubSeg');
+    if(!seg || document.getElementById('vaA2Entry')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'vaA2Entry'; btn.className = 'va-a2-entry';
+    btn.innerHTML = '<span class="t"><b>河大 A2 · Bài 1–9</b><span>生词 300（新词 245）· 语法 33 · 已掌握 ' + masteredCount() + ' / 245（与 A1、扩展分开统计）</span></span><span class="arr">›</span>';
+    btn.onclick = function(){ window.__vaOpenHanuA2(); };
+    seg.insertAdjacentElement('afterend', btn);
+  }
   if(typeof window.renderVocabList === 'function'){
     var origRender = window.renderVocabList;
     window.renderVocabList = function(){
       if(a2Mode && bookSubTab === 'vocab'){ renderA2(); return; }
       var r = origRender.apply(this, arguments);
-      if(bookSubTab === 'vocab'){
-        var stage = document.getElementById('stage');
-        var seg = document.getElementById('bookSubSeg');
-        if(stage && seg && !document.getElementById('vaA2Entry')){
-          var btn = document.createElement('button');
-          btn.type = 'button'; btn.id = 'vaA2Entry'; btn.className = 'va-a2-entry';
-          btn.innerHTML = '<span class="t"><b>河大 A2 · Bài 1–9</b><span>生词 300（新词 245）· 语法 33 · 已掌握 ' + masteredCount() + ' / 245（与 A1、扩展分开统计）</span></span><span class="arr">›</span>';
-          btn.onclick = function(){ window.__vaOpenHanuA2(); };
-          seg.insertAdjacentElement('afterend', btn);
-        }
-      }
+      ensureA2Entry();
       return r;
     };
+  }
+  /* A1 面板内部重渲染（搜索/点课次/展开）会重建 #stage 冲掉入口卡，观察补回 */
+  if(document.body && window.MutationObserver){
+    new MutationObserver(function(){ ensureA2Entry(); }).observe(document.body, {childList:true, subtree:true});
   }
 })();
 </script>
