@@ -15139,21 +15139,25 @@ html[data-theme="dark"] .va-src-both { background: rgba(245, 158, 11, 0.22); col
     var q = norm(query);
     var qNo = stripDiacritics(q);
     var listHtml = '';
+    /* 同类词排在一起：按主题分组（国家/数字/人物…），组内保持教材原顺序，不再按字母打散 */
+    var THEME_ORDER = ['comm','people','num_time','place','food','home','shop','adj','activity','travel','nature','health'];
+    function themeRank(v){ var i = THEME_ORDER.indexOf(v.th); return i < 0 ? 99 : i; }
+    function byTheme(a, b){ return themeRank(a) - themeRank(b); }
     if(q){
       var hits = cw.filter(function(v){
         return norm(v.zh).includes(q) || norm(v.vi).includes(q) || stripDiacritics(norm(v.vi)).includes(qNo);
-      }).sort(function(a,b){ return getWordLesson(a.vi)-getWordLesson(b.vi); });
+      }).sort(function(a,b){ return getWordLesson(a.vi)-getWordLesson(b.vi) || byTheme(a,b); });
       listHtml = hits.length ? hits.map(rowHtml).join('')
         : '<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">河大课程里没找到「' + esc(query) + '」，去扩展课程搜搜</p></div>';
     } else if(selLesson){
       var ws = wordsOfLesson(selLesson).slice().sort(function(a,b){
-        return getWordLesson(a.vi)-getWordLesson(b.vi) || a.vi.localeCompare(b.vi,'vi');
+        return getWordLesson(a.vi)-getWordLesson(b.vi) || byTheme(a,b);
       });
       listHtml = '<div class="sect"><span>' + esc(NAMES[selLesson]) + ' · ' + ws.length + ' 词</span><i></i></div>' + ws.map(rowHtml).join('');
     } else {
       for(var L=1; L<=18; L++){
         if(REVIEW[L]) continue;
-        var items = wordsOfLesson(L).slice().sort(function(a,b){ return a.vi.localeCompare(b.vi,'vi'); });
+        var items = wordsOfLesson(L).slice().sort(byTheme);
         if(!items.length) continue;
         var isOpen = openLessons.has(L);
         listHtml += '<button type="button" class="vgroup-hd" data-hg="' + L + '"><span>' + esc(NAMES[L]) + '<span class="cnt">' + items.length + ' 词</span></span><span class="arr">' + (isOpen?'收起 ▴':'展开 ▾') + '</span></button>';
