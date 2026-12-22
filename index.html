@@ -15954,5 +15954,226 @@ body.va-home-view .vh-sheet-desc{
 }
 </style>
 <!-- VA_HOME_EDITORIAL_END -->
+
+<!-- VA_HANU_A2_START -->
+<style id="va-hanu-a2-style">
+.va-a2-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:10px 0 2px;padding:15px 16px;border-radius:18px;border:1px solid var(--line-soft);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.va-a2-entry:active{transform:scale(.99)}
+.va-a2-entry .t{flex:1;min-width:0}
+.va-a2-entry .t b{display:block;font-size:16.5px}
+.va-a2-entry .t span{display:block;margin-top:3px;font-size:13px;color:var(--ink2);line-height:1.45}
+.va-a2-entry .arr{font-size:20px;color:var(--ink3)}
+.va-a2-head{margin:10px 0 12px;padding:15px 16px;border-radius:18px;border:1px solid var(--line-soft);background:var(--card)}
+.va-a2-head b{font-size:17px}
+.va-a2-head p{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.5}
+.va-a2-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.va-a2-btn{border:1px solid var(--line-soft);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.va-a2-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.va-a2-btn:active{transform:scale(.97)}
+.va-a2-row{display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+.va-a2-row .w{flex:1;min-width:0}
+.va-a2-row b{font-size:17px}
+.va-a2-row .zh{font-size:13.5px;color:var(--ink2);margin-left:7px}
+.va-a2-tag{font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 6px;margin-left:7px;vertical-align:2px}
+.va-a2-gram{margin:10px 0;padding:13px 15px;border-radius:16px;border:1px solid var(--line-soft);background:var(--card);font-size:14px;line-height:1.65;color:var(--ink)}
+.va-a2-gram code{background:var(--accent-soft);border-radius:6px;padding:1px 6px;font-size:13px}
+.va-a2-sect{margin:18px 0 4px;font-size:15px;font-weight:700;color:var(--ink)}
+.va-a2-note{margin:22px 0 30px;font-size:12.5px;color:var(--ink3);text-align:center;line-height:1.6}
+.va-a2-opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border-radius:14px;border:1px solid var(--line-soft);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.va-a2-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.va-a2-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.va-a2-opt:disabled{opacity:1}
+</style>
+<script id="va-hanu-a2">
+(function(){
+  'use strict';
+  if(window.__VA_HANU_A2__) return;
+  window.__VA_HANU_A2__ = true;
+  var LESSONS = [{"n": 1, "vi": "Mẹ tôi có thói quen dậy sớm", "zh": "我妈妈有早起的习惯", "words": [["thói quen", "习惯", 0], ["sở thích", "爱好", 0], ["dậy sớm", "早起", 0], ["đi ngủ muộn / thức khuya", "晚睡 / 熬夜", 2], ["học bài khuya", "熬夜学习", 0], ["học vẽ", "学画画", 0], ["chơi đàn", "弹琴/玩乐器", 0], ["tập yoga", "练瑜伽", 0], ["tụ tập bạn bè", "和朋友聚会", 0], ["dành thời gian", "花时间", 0], ["vui vẻ", "开朗、愉快", 0], ["tốt bụng", "善良", 1], ["chăm chỉ", "勤奋", 1], ["thời sự", "时事（新闻）", 0], ["món tủ", "拿手菜", 0], ["dã ngoại", "野餐、郊游", 1], ["họ hàng", "亲戚", 0], ["béo phì", "肥胖", 0], ["giảm stress", "减压", 0], ["mơ ước / ước mơ", "梦想", 0], ["tốt nghiệp", "毕业", 1], ["phiên dịch viên", "翻译员", 0], ["quen thuộc", "熟悉的", 0], ["ấm áp", "温暖", 1], ["chia sẻ", "分享", 0], ["tâm sự", "倾诉", 0], ["lắng nghe", "倾听", 0], ["kỉ niệm", "纪念、回忆", 0], ["gần gũi", "亲近", 0], ["buồn chán", "无聊、沉闷", 0]], "grammar": ["**đi … về**：去……回来。`Chủ ngữ + đi + nơi chốn/động từ + về`。例：Tôi đi siêu thị về.（我去超市回来了。）", "**mấy / vài / một số + danh từ**：几个、一些。例：Anh ấy uống bia với mấy người bạn cũ.（他和几个老朋友喝啤酒。）", "**Nếu … thì …**：如果……就……。例：Nếu ngày mai trời mưa thì chúng ta sẽ đi bằng ô tô.（如果明天下雨，我们就坐汽车去。）", "**trở thành + danh từ**（成为……）/ **trở nên + tính từ**（变得……）。例：Tôi trở thành phiên dịch viên. / Trời trở nên lạnh.（我成了翻译员。/ 天气变冷了。）"]}, {"n": 2, "vi": "Tôi rất thích đi mua sắm", "zh": "我很喜欢购物", "words": [["đi mua sắm", "去购物", 0], ["đi siêu thị / đi chợ", "去超市 / 去市场", 0], ["mặc cả", "讨价还价", 1], ["nói thách", "漫天要价", 1], ["trả tiền", "付钱", 0], ["đếm tiền", "数钱", 0], ["mua đồ lưu niệm", "买纪念品", 0], ["mua hàng trực tuyến", "网购", 0], ["giao hàng", "送货", 0], ["quầy", "柜台", 0], ["đồ đông lạnh", "冷冻食品", 0], ["hải sản", "海鲜", 1], ["giá cả", "价格", 1], ["giảm giá", "打折", 1], ["khuyến mại", "促销", 1], ["giá phải chăng", "价格合理", 0], ["phụ kiện", "配件、饰品", 0], ["tiền mặt", "现金", 0], ["chuyển khoản", "转账", 0], ["thẻ ngân hàng", "银行卡", 0], ["phòng thử đồ", "试衣间", 0], ["chất lượng", "质量", 1], ["hàng giả", "假货", 0], ["hàng kém chất lượng", "劣质商品", 0], ["trung tâm thương mại", "购物中心", 1], ["họp chợ", "赶集、市集开市", 0], ["thuận tiện / tiện", "方便", 0], ["nghiện mua sắm", "购物成瘾", 0], ["tiết kiệm", "节省、存钱", 1], ["lương", "工资", 0]], "grammar": ["**động từ + giúp / hộ / giùm**：帮……做某事（giùm 多用于南方口语）。例：Bà đi mua hộ tôi tờ báo được không?（您能帮我买份报纸吗？）", "**bao nhiêu là + danh từ**：好多……啊（强调数量多）。例：Chúng tôi có bao nhiêu là việc phải làm.（我们有好多事要做。）", "**rất / khá / tương đối + tính từ；không + tính từ + lắm**：很 / 相当 / 比较 / 不太……。例：Tiếng Việt tương đối khó. / Chị ấy không khỏe lắm.（越南语比较难。/ 她身体不太好。）"]}, {"n": 3, "vi": "Sở thích của tôi là học ngoại ngữ", "zh": "我的爱好是学外语", "words": [["ngoại ngữ", "外语", 0], ["bơi / bơi lội", "游泳", 2], ["viết nhật ký", "写日记", 0], ["chơi gôn", "打高尔夫", 0], ["đá bóng", "踢足球", 0], ["khiêu vũ", "跳舞", 0], ["tiểu thuyết", "小说", 0], ["nhà văn", "作家", 0], ["chuyển thể thành phim", "改编成电影", 0], ["mạo hiểm", "冒险（的）", 0], ["leo núi", "爬山", 1], ["nhảy dù", "跳伞", 0], ["lặn", "潜水", 0], ["đáy biển", "海底", 0], ["san hô", "珊瑚", 0], ["sưu tầm", "收藏", 0], ["tem", "邮票", 1], ["bộ sưu tập", "收藏品（一套）", 0], ["tiền xu", "硬币", 0], ["vỏ lon bia", "啤酒罐", 0], ["kiến thức", "知识", 0], ["giao lưu", "交流", 0], ["ngoại hình", "外貌", 0], ["thời trang", "时尚", 0], ["nhà thiết kế", "设计师", 0], ["đặc sản", "特产、特色菜", 0], ["yên tĩnh", "安静", 0], ["phố đi bộ", "步行街", 0], ["thú vị", "有趣", 1], ["nguy hiểm", "危险", 1]], "grammar": ["**tự … lấy**：自己做……。`Chủ ngữ + tự + động từ + lấy`，也可只用 tự 或只用 lấy。例：Anh ấy tự nấu cơm lấy.（他自己做饭。）", "**yêu / ghét / mê / say mê**：爱 / 讨厌 / 着迷 / 痴迷。例：Em Anna say mê môn Toán.（Anna 痴迷数学。）", "**tính từ + ơi là + tính từ**：……极了（口语强调）。例：Bộ phim ấy hay ơi là hay!（那部电影好看极了！）", "**cả … lẫn / và …**：……和……都。例：Cả tôi lẫn em tôi đều học ở Trường Đại học Hà Nội.（我和我弟弟/妹妹都在河内大学学习。）", "**chứ không / chứ chưa**：是……而不是…… / 还没……。例：Bài tập này dễ chứ không khó.（这道题是容易，不是难。）"]}, {"n": 4, "vi": "Bạn có lãng phí thời gian không?", "zh": "你浪费时间吗？", "words": [["lãng phí thời gian", "浪费时间", 0], ["ban ngày / ban đêm", "白天 / 夜里", 0], ["nửa đêm", "半夜", 0], ["giữa trưa", "正午", 0], ["bình minh", "黎明", 0], ["hoàng hôn", "黄昏", 0], ["lúc nãy", "刚才", 1], ["lát nữa", "等会儿", 1], ["hôm kia", "前天", 1], ["hôm qua", "昨天", 1], ["ngày mai", "明天", 1], ["ngày kia", "后天", 1], ["tuần trước / tuần này / tuần sau (tới)", "上周 / 这周 / 下周", 0], ["tháng trước / tháng này / tháng sau", "上个月 / 这个月 / 下个月", 0], ["năm ngoái", "去年", 1], ["sang năm", "明年", 0], ["cách đây …", "……以前（如 cách đây 3 ngày 三天前）", 0], ["… nữa", "……以后（如 2 ngày nữa 两天后）", 0], ["hồi trước / hồi đó / hồi ấy", "以前、那时候", 0], ["trước đây", "以前", 0], ["hiện nay / dạo này", "现在 / 最近", 2], ["sắp tới", "即将、接下来", 0], ["nghiện game", "游戏成瘾", 0], ["mạng xã hội", "社交网络", 0], ["lướt web", "上网、刷网页", 0], ["dán mắt vào màn hình", "盯着屏幕", 0], ["hợp lý", "合理", 0], ["sắp xếp thời gian", "安排时间", 0], ["quản lý thời gian", "时间管理", 0], ["áp lực", "压力", 0], ["căng thẳng", "紧张", 1], ["hiệu quả", "效率、效果", 0]], "grammar": ["**Tuy / Mặc dù … nhưng …**：虽然……但是……。例：Tuy trời mưa rất to nhưng tôi vẫn đến lớp đúng giờ.（虽然雨很大，但我还是准时到教室。）", "**Khi … thì …**：当……的时候，就……。例：Khi trời mưa bão thì chúng tôi nghỉ học.（暴风雨时我们停课。）", "**So với … thì … hơn**：和……相比，更……。例：So với khí hậu miền Bắc thì khí hậu miền Nam ôn hòa hơn.（和北方气候相比，南方气候更温和。）", "**Từ ngữ chỉ thời gian（时间词）**：具体时间 cách đây 3 ngày、4 năm trước、2 ngày nữa；不具体时间 hồi trước、hồi ấy、lát nữa。"]}, {"n": 5, "vi": "Thời tiết càng ngày càng nóng", "zh": "天气越来越热", "words": [["thời tiết", "天气", 1], ["khí hậu", "气候", 1], ["mùa xuân / mùa hè / mùa thu / mùa đông", "春 / 夏 / 秋 / 冬", 1], ["nóng bức / nóng nực", "炎热", 2], ["lạnh giá / rét buốt", "严寒、刺骨冷", 0], ["se lạnh", "微凉", 1], ["oi bức", "闷热", 1], ["ấm áp", "暖和", 1], ["mát mẻ", "凉爽", 1], ["ôn hòa", "温和", 0], ["trong lành", "清新", 0], ["nắng", "阳光、晴", 1], ["mưa", "雨", 1], ["mưa rào", "阵雨", 1], ["mưa phùn", "毛毛雨", 0], ["mưa bụi", "细雨", 0], ["gió", "风", 0], ["mây / mây đen", "云 / 乌云", 0], ["ẩm ướt", "潮湿", 0], ["khô ráo", "干燥", 1], ["bão", "台风、暴风雨", 1], ["giông", "雷雨", 1], ["hạn hán", "干旱", 0], ["lũ lụt", "洪水", 0], ["thiên tai", "自然灾害", 0], ["nhiệt đới", "热带", 1], ["gió mùa", "季风", 0], ["độ ẩm", "湿度", 1], ["nhiệt độ", "温度", 1], ["trung bình", "平均", 0], ["biến đổi khí hậu", "气候变化", 0], ["ô nhiễm", "污染", 0], ["ngập", "被淹", 0]], "grammar": ["**Vì … nên …**：因为……所以……。例：Vì trời mưa rất to nên khu vực này bị ngập.（因为雨很大，这个地区被淹了。）", "**càng ngày càng …**：越来越……。例：Thời tiết càng ngày càng nóng.（天气越来越热。）", "**càng … càng …**：越……越……。例：Trời càng mưa to, đường càng ngập.（雨越大，路淹得越厉害。）"]}, {"n": 6, "vi": "Ôn tập", "zh": "复习课", "words": [["chơi đàn ghi ta", "弹吉他", 0], ["lau nhà", "擦地、打扫房子", 0], ["nghe nhạc", "听音乐", 0], ["chơi game", "玩游戏", 1], ["đạp xe", "骑自行车", 0], ["nhắn tin", "发短信", 0], ["làm bài tập", "做作业", 0], ["uống thuốc", "吃药", 1], ["trượt tuyết", "滑雪", 1], ["ngắm cảnh", "看风景", 0], ["chợ đêm", "夜市", 0], ["phố cổ", "古街、老城区", 0], ["tấp nập", "熙熙攘攘", 0], ["đông đúc", "拥挤、热闹", 0], ["mặt hàng", "商品（种类）", 0], ["bánh kẹo", "糕点糖果", 0], ["ô mai", "话梅、蜜饯", 0], ["đồ trang trí", "装饰品", 0], ["đồ chơi", "玩具", 0], ["đồ dùng học tập", "学习用品", 0], ["tạp phẩm", "杂货", 0], ["bánh bèo", "越南米糕（萍饼）", 0], ["thịt nướng", "烤肉", 1], ["nem chua nướng", "烤酸肉卷", 0], ["xúc xích", "香肠", 0], ["lẩu", "火锅", 0], ["cảm nhận", "感受", 0], ["nếp sống", "生活方式、生活气息", 0], ["thưởng thức", "品尝、欣赏", 0]], "grammar": []}, {"n": 7, "vi": "Cấm đi ngược chiều!", "zh": "禁止逆行！", "words": [["giao thông", "交通", 0], ["phương tiện giao thông", "交通工具", 0], ["đường bộ", "公路、陆路", 0], ["đường thủy", "水路", 0], ["đường hàng không", "航空", 0], ["xe máy", "摩托车", 1], ["xe đạp", "自行车", 1], ["ô tô", "汽车", 1], ["xe buýt", "公交车", 1], ["tàu hỏa", "火车", 1], ["tàu điện ngầm", "地铁", 0], ["tàu điện trên cao", "高架电车、轻轨", 0], ["máy bay", "飞机", 1], ["tàu thủy", "轮船", 1], ["ca nô", "快艇", 0], ["xích lô", "三轮车（人力）", 1], ["giờ cao điểm", "高峰时段", 0], ["tắc đường / ùn tắc", "堵车 / 拥堵", 2], ["vỉa hè", "人行道", 0], ["lòng đường", "车行道", 0], ["làn đường", "车道", 0], ["ngã tư", "十字路口", 1], ["đèn giao thông", "红绿灯", 1], ["vượt đèn đỏ", "闯红灯", 0], ["đi ngược chiều", "逆行", 0], ["mũ bảo hiểm", "头盔", 1], ["dây an toàn", "安全带", 0], ["cảnh sát giao thông", "交警", 0], ["vi phạm", "违反", 0], ["luật giao thông", "交通规则", 0], ["phạt", "罚款、处罚", 0], ["bằng lái xe", "驾照", 0], ["biển báo", "交通标志", 0], ["biển số xe", "车牌", 0], ["trạm xăng", "加油站", 1], ["bán hàng rong", "摆摊、流动摊贩", 0], ["sang đường", "过马路", 1], ["bị lạc", "迷路", 0], ["thông thạo", "熟悉、精通", 0]], "grammar": ["**A, vì vậy B**：A，因此 B。例：Xe máy của tôi bị hỏng, vì vậy tôi phải đi bộ đi học.（我的摩托车坏了，所以我得走路去上学。）", "**Cấm + động từ**：禁止……。例：Cấm đi ngược chiều.（禁止逆行。）", "**Nhớ + động từ**：记得要……。例：Nhớ đội mũ bảo hiểm khi đi xe máy!（骑摩托车记得戴头盔！）", "**để + động từ / cho + tính từ（表目的）**：为了……。例：Tôi học tiếng Việt để làm việc ở Việt Nam. / Đội mũ bảo hiểm cho an toàn.（我学越南语是为了在越南工作。/ 戴头盔为了安全。）", "**bị / được + mệnh đề**：bị 表不好的事（被……），được 表好的事（得到、被……）。例：Họ bị cảnh sát phạt. / Em ấy được bố tặng xe đạp.（他们被警察罚了。/ 他爸爸送了他一辆自行车。）"]}, {"n": 8, "vi": "Anh thử ăn bún bò Huế xem", "zh": "你尝尝顺化牛肉粉吧", "words": [["phở bò", "牛肉河粉", 0], ["bún bò Huế", "顺化牛肉粉", 0], ["nem rán", "炸春卷（北）", 1], ["bánh tôm", "虾饼", 0], ["bánh cuốn", "卷粉", 0], ["gỏi cuốn", "生春卷", 0], ["mỳ xào", "炒面", 0], ["bún chả", "烤肉米粉", 1], ["xôi", "糯米饭", 0], ["cơm rang", "炒饭", 1], ["nguyên liệu", "原料、食材", 0], ["miến", "粉丝", 0], ["trứng", "鸡蛋", 0], ["bánh đa nem", "春卷皮", 0], ["nước mắm", "鱼露", 0], ["giá đỗ", "豆芽", 0], ["dầu ăn", "食用油", 0], ["tỏi", "大蒜", 1], ["chanh", "青柠", 1], ["ớt", "辣椒", 1], ["thịt lợn", "猪肉", 0], ["mộc nhĩ", "木耳", 0], ["đường", "糖", 0], ["cà rốt", "胡萝卜", 1], ["hành lá", "葱花、香葱", 0], ["muối", "盐", 0], ["hạt tiêu", "胡椒", 0], ["ngâm", "浸泡", 0], ["xay", "绞碎", 0], ["cắt nhỏ", "切碎", 0], ["trộn", "拌", 0], ["cuốn", "卷", 0], ["chảo", "炒锅", 0], ["rán vàng", "炸至金黄", 0], ["pha nước chấm", "调蘸水", 0], ["nước cốt chanh", "青柠汁", 0], ["rau sống", "生菜（配菜）", 0], ["khẩu vị", "口味", 0], ["ram / chả giò", "炸春卷（中部 / 南部叫法）", 0], ["thực khách", "食客", 0], ["đầu bếp", "厨师", 1], ["bình dân", "平民的、大众的", 0], ["đặt bàn", "订桌", 0]], "grammar": ["**động từ + là / rằng + mệnh đề**：说/认为……（引出宾语从句）。例：Bạn tôi nói rằng tuần sau anh ấy sẽ kết hôn.（我朋友说他下周结婚。）", "**thử + động từ + xem / động từ + thử xem**：试试……看。例：Dưa hấu ngọt lắm, anh ăn thử xem.（西瓜很甜，你尝尝看。）", "**Hình như … thì phải**：好像……吧（不确定推测）。例：Hình như cô ấy là giám đốc công ty này thì phải.（她好像是这家公司的经理吧。）", "**động từ + không xuể / không + động từ + xuể**：多得……不过来。例：Nhiều món ăn quá, tôi ăn không xuể.（菜太多了，我吃不过来。）", "**động từ + không nổi / không + động từ + nổi**：……不了（能力不够）。例：Bài tập này khó quá, tôi làm không nổi.（这题太难了，我做不了。）"]}, {"n": 9, "vi": "Món ăn này ngon đến nỗi ai cũng muốn ăn thử", "zh": "这道菜好吃得谁都想尝", "words": [["xào", "炒", 0], ["rang", "干炒、焙", 0], ["rán", "煎、炸", 0], ["luộc", "煮（白水）", 0], ["hấp", "蒸", 0], ["quay", "烤（旋转烤）", 0], ["nướng", "烤", 0], ["chiên", "炸", 0], ["sốt", "浇汁、炖汁", 0], ["hầm", "炖", 0], ["bữa cơm", "一顿饭", 0], ["mâm cơm", "饭桌（一桌饭菜）", 0], ["mâm cỗ", "宴席", 0], ["bày", "摆（菜）", 0], ["đũa", "筷子", 1], ["gắp", "夹（菜）", 0], ["mời cơm", "请吃饭（饭前礼貌邀请）", 0], ["kính trọng", "尊敬", 0], ["thế hệ", "世代、辈", 0], ["truyền thống", "传统", 0], ["giỗ", "忌日祭祀", 0], ["hội hè", "节庆", 0], ["nước chấm", "蘸水", 0], ["gia vị", "调料", 0], ["mì chính", "味精", 0], ["mặn", "咸", 0], ["nếm", "尝", 0], ["gồm", "包括、由……组成", 0], ["rau muống", "空心菜", 0], ["đậu phụ", "豆腐", 0], ["thịt bò", "牛肉", 0], ["canh", "汤", 0], ["thực phẩm", "食品", 0], ["món ăn", "菜肴", 0]], "grammar": ["**đến nỗi / đến mức**：……得（程度），以至于……。例：Anh ấy nói nhiều đến nỗi ai cũng thấy khó chịu.（他话多得谁都觉得烦。）", "**thế mà**：可是、没想到却……。例：Ông ấy già thế mà khỏe.（他年纪大了，可是身体很好。）", "**toàn / toàn là + danh từ**：全是……；**toàn + động từ**：老是……。例：Cửa hàng này toàn hoa. / Anh ấy toàn đi chơi về muộn.（这家店全是花。/ 他老是玩到很晚才回来。）", "**làm sao mà … được**：怎么能……呢（反问）。例：Món ăn này cay lắm, tôi làm sao mà ăn được.（这菜太辣了，我怎么吃得了。）"]}];
+  var QUIZ_POOL = [[1, "thói quen", "习惯"], [1, "sở thích", "爱好"], [1, "dậy sớm", "早起"], [1, "đi ngủ muộn", "晚睡"], [1, "học bài khuya", "熬夜学习"], [1, "học vẽ", "学画画"], [1, "chơi đàn", "弹琴/玩乐器"], [1, "tập yoga", "练瑜伽"], [1, "tụ tập bạn bè", "和朋友聚会"], [1, "dành thời gian", "花时间"], [1, "vui vẻ", "开朗、愉快"], [1, "thời sự", "时事（新闻）"], [1, "món tủ", "拿手菜"], [1, "họ hàng", "亲戚"], [1, "béo phì", "肥胖"], [1, "giảm stress", "减压"], [1, "mơ ước", "梦想"], [1, "ước mơ", "梦想"], [1, "phiên dịch viên", "翻译员"], [1, "quen thuộc", "熟悉的"], [1, "chia sẻ", "分享"], [1, "tâm sự", "倾诉"], [1, "lắng nghe", "倾听"], [1, "kỉ niệm", "纪念、回忆"], [1, "gần gũi", "亲近"], [1, "buồn chán", "无聊、沉闷"], [2, "đi mua sắm", "去购物"], [2, "đi siêu thị", "去超市"], [2, "đi chợ", "去市场"], [2, "trả tiền", "付钱"], [2, "đếm tiền", "数钱"], [2, "mua đồ lưu niệm", "买纪念品"], [2, "mua hàng trực tuyến", "网购"], [2, "giao hàng", "送货"], [2, "quầy", "柜台"], [2, "đồ đông lạnh", "冷冻食品"], [2, "giá phải chăng", "价格合理"], [2, "phụ kiện", "配件、饰品"], [2, "tiền mặt", "现金"], [2, "chuyển khoản", "转账"], [2, "thẻ ngân hàng", "银行卡"], [2, "phòng thử đồ", "试衣间"], [2, "hàng giả", "假货"], [2, "hàng kém chất lượng", "劣质商品"], [2, "họp chợ", "赶集、市集开市"], [2, "thuận tiện", "方便"], [2, "tiện", "方便"], [2, "nghiện mua sắm", "购物成瘾"], [2, "lương", "工资"], [3, "ngoại ngữ", "外语"], [3, "bơi lội", "游泳"], [3, "viết nhật ký", "写日记"], [3, "chơi gôn", "打高尔夫"], [3, "đá bóng", "踢足球"], [3, "khiêu vũ", "跳舞"], [3, "tiểu thuyết", "小说"], [3, "nhà văn", "作家"], [3, "chuyển thể thành phim", "改编成电影"], [3, "mạo hiểm", "冒险（的）"], [3, "nhảy dù", "跳伞"], [3, "lặn", "潜水"], [3, "đáy biển", "海底"], [3, "san hô", "珊瑚"], [3, "sưu tầm", "收藏"], [3, "bộ sưu tập", "收藏品（一套）"], [3, "tiền xu", "硬币"], [3, "vỏ lon bia", "啤酒罐"], [3, "kiến thức", "知识"], [3, "giao lưu", "交流"], [3, "ngoại hình", "外貌"], [3, "thời trang", "时尚"], [3, "nhà thiết kế", "设计师"], [3, "đặc sản", "特产、特色菜"], [3, "yên tĩnh", "安静"], [3, "phố đi bộ", "步行街"], [4, "lãng phí thời gian", "浪费时间"], [4, "ban ngày", "白天"], [4, "ban đêm", "夜里"], [4, "nửa đêm", "半夜"], [4, "giữa trưa", "正午"], [4, "bình minh", "黎明"], [4, "hoàng hôn", "黄昏"], [4, "tuần trước", "上周"], [4, "tuần này", "这周"], [4, "tuần sau", "下周"], [4, "tháng trước", "上个月"], [4, "tháng này", "这个月"], [4, "tháng sau", "下个月"], [4, "sang năm", "明年"], [4, "cách đây …", "……以前（如 cách đây 3 ngày 三天前）"], [4, "… nữa", "……以后（如 2 ngày nữa 两天后）"], [4, "hồi trước", "以前、那时候"], [4, "hồi đó", "以前、那时候"], [4, "hồi ấy", "以前、那时候"], [4, "trước đây", "以前"], [4, "hiện nay", "现在"], [4, "sắp tới", "即将、接下来"], [4, "nghiện game", "游戏成瘾"], [4, "mạng xã hội", "社交网络"], [4, "lướt web", "上网、刷网页"], [4, "dán mắt vào màn hình", "盯着屏幕"], [4, "hợp lý", "合理"], [4, "sắp xếp thời gian", "安排时间"], [4, "quản lý thời gian", "时间管理"], [4, "áp lực", "压力"], [4, "hiệu quả", "效率、效果"], [5, "nóng bức", "炎热"], [5, "lạnh giá", "严寒、刺骨冷"], [5, "rét buốt", "严寒、刺骨冷"], [5, "ôn hòa", "温和"], [5, "trong lành", "清新"], [5, "mưa phùn", "毛毛雨"], [5, "mưa bụi", "细雨"], [5, "gió", "风"], [5, "mây", "云"], [5, "mây đen", "乌云"], [5, "ẩm ướt", "潮湿"], [5, "hạn hán", "干旱"], [5, "lũ lụt", "洪水"], [5, "thiên tai", "自然灾害"], [5, "gió mùa", "季风"], [5, "trung bình", "平均"], [5, "biến đổi khí hậu", "气候变化"], [5, "ô nhiễm", "污染"], [5, "ngập", "被淹"], [6, "chơi đàn ghi ta", "弹吉他"], [6, "lau nhà", "擦地、打扫房子"], [6, "nghe nhạc", "听音乐"], [6, "đạp xe", "骑自行车"], [6, "nhắn tin", "发短信"], [6, "làm bài tập", "做作业"], [6, "ngắm cảnh", "看风景"], [6, "chợ đêm", "夜市"], [6, "phố cổ", "古街、老城区"], [6, "tấp nập", "熙熙攘攘"], [6, "đông đúc", "拥挤、热闹"], [6, "mặt hàng", "商品（种类）"], [6, "bánh kẹo", "糕点糖果"], [6, "ô mai", "话梅、蜜饯"], [6, "đồ trang trí", "装饰品"], [6, "đồ chơi", "玩具"], [6, "đồ dùng học tập", "学习用品"], [6, "tạp phẩm", "杂货"], [6, "bánh bèo", "越南米糕（萍饼）"], [6, "nem chua nướng", "烤酸肉卷"], [6, "xúc xích", "香肠"], [6, "lẩu", "火锅"], [6, "cảm nhận", "感受"], [6, "nếp sống", "生活方式、生活气息"], [6, "thưởng thức", "品尝、欣赏"], [7, "giao thông", "交通"], [7, "phương tiện giao thông", "交通工具"], [7, "đường bộ", "公路、陆路"], [7, "đường thủy", "水路"], [7, "đường hàng không", "航空"], [7, "tàu điện ngầm", "地铁"], [7, "tàu điện trên cao", "高架电车、轻轨"], [7, "ca nô", "快艇"], [7, "giờ cao điểm", "高峰时段"], [7, "ùn tắc", "拥堵"], [7, "vỉa hè", "人行道"], [7, "lòng đường", "车行道"], [7, "làn đường", "车道"], [7, "vượt đèn đỏ", "闯红灯"], [7, "đi ngược chiều", "逆行"], [7, "dây an toàn", "安全带"], [7, "cảnh sát giao thông", "交警"], [7, "vi phạm", "违反"], [7, "luật giao thông", "交通规则"], [7, "phạt", "罚款、处罚"], [7, "bằng lái xe", "驾照"], [7, "biển báo", "交通标志"], [7, "biển số xe", "车牌"], [7, "bán hàng rong", "摆摊、流动摊贩"], [7, "bị lạc", "迷路"], [7, "thông thạo", "熟悉、精通"], [8, "phở bò", "牛肉河粉"], [8, "bún bò huế", "顺化牛肉粉"], [8, "bánh tôm", "虾饼"], [8, "bánh cuốn", "卷粉"], [8, "gỏi cuốn", "生春卷"], [8, "mỳ xào", "炒面"], [8, "xôi", "糯米饭"], [8, "nguyên liệu", "原料、食材"], [8, "miến", "粉丝"], [8, "trứng", "鸡蛋"], [8, "bánh đa nem", "春卷皮"], [8, "nước mắm", "鱼露"], [8, "giá đỗ", "豆芽"], [8, "dầu ăn", "食用油"], [8, "thịt lợn", "猪肉"], [8, "mộc nhĩ", "木耳"], [8, "đường", "糖"], [8, "hành lá", "葱花、香葱"], [8, "muối", "盐"], [8, "hạt tiêu", "胡椒"], [8, "ngâm", "浸泡"], [8, "xay", "绞碎"], [8, "cắt nhỏ", "切碎"], [8, "trộn", "拌"], [8, "cuốn", "卷"], [8, "chảo", "炒锅"], [8, "rán vàng", "炸至金黄"], [8, "pha nước chấm", "调蘸水"], [8, "nước cốt chanh", "青柠汁"], [8, "rau sống", "生菜（配菜）"], [8, "khẩu vị", "口味"], [8, "ram", "炸春卷（中部"], [8, "chả giò", "南部叫法）"], [8, "thực khách", "食客"], [8, "bình dân", "平民的、大众的"], [8, "đặt bàn", "订桌"], [9, "xào", "炒"], [9, "rang", "干炒、焙"], [9, "rán", "煎、炸"], [9, "luộc", "煮（白水）"], [9, "hấp", "蒸"], [9, "quay", "烤（旋转烤）"], [9, "nướng", "烤"], [9, "chiên", "炸"], [9, "sốt", "浇汁、炖汁"], [9, "hầm", "炖"], [9, "bữa cơm", "一顿饭"], [9, "mâm cơm", "饭桌（一桌饭菜）"], [9, "mâm cỗ", "宴席"], [9, "bày", "摆（菜）"], [9, "gắp", "夹（菜）"], [9, "mời cơm", "请吃饭（饭前礼貌邀请）"], [9, "kính trọng", "尊敬"], [9, "thế hệ", "世代、辈"], [9, "truyền thống", "传统"], [9, "giỗ", "忌日祭祀"], [9, "hội hè", "节庆"], [9, "nước chấm", "蘸水"], [9, "gia vị", "调料"], [9, "mì chính", "味精"], [9, "mặn", "咸"], [9, "nếm", "尝"], [9, "gồm", "包括、由……组成"], [9, "rau muống", "空心菜"], [9, "đậu phụ", "豆腐"], [9, "thịt bò", "牛肉"], [9, "canh", "汤"], [9, "thực phẩm", "食品"], [9, "món ăn", "菜肴"]]; /* 245 新词（已剔除 75 个 A1 旧词） */
+  var A2_COUNT_NEW_ONLY = true; /* 统计口径开关：true=只算245新词，false=300全算 */
+  var NEW_PER_LESSON = [26,23,26,31,19,25,26,36,33];
+  var OLD_PER_LESSON = [6,9,5,9,19,4,14,8,1];
+  var KEY = 'yuecizhan.hanuA2.v1.progress';
+  var a2Mode = false, sel = 1, query = '', quiz = null;
+  function prog(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {mastered:{},answered:0,correct:0}; }catch(e){ return {mastered:{},answered:0,correct:0}; } }
+  function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+  function masteredCount(){ return Object.keys(prog().mastered||{}).length; }
+  function fold(s){
+    return String(s||'').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+      .replace(/y/g,'i').replace(/\s+/g,' ').trim();
+  }
+  function mdLite(s){
+    return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  }
+  function segHtml(){
+    return '<div class="subseg c4" id="bookSubSeg">'
+      + '<button type="button" class="on" data-bs="vocab">河大课程</button>'
+      + '<button type="button" data-bs="ext">扩展课程</button>'
+      + '<button type="button" data-bs="hv">汉越词</button>'
+      + '<button type="button" data-bs="dict">词汇默写</button></div>';
+  }
+  function rowHtml(l, w, showTag){
+    return '<div class="va-a2-row"><div class="w"><b lang="vi">' + esc(w[0]) + '</b>'
+      + (showTag ? '<span class="va-a2-tag">Bài ' + l + '</span>' : '')
+      + (w[2]===1 ? '<span class="va-a2-tag">复习</span>' : (w[2]===2 ? '<span class="va-a2-tag">含复习词</span>' : ''))
+      + '<span class="zh">' + esc(w[1]) + '</span></div>'
+      + (typeof spkBtn === 'function' ? spkBtn(w[0]) : '') + '</div>';
+  }
+  function headHtml(){
+    return '<div class="va-a2-head"><b>河大 A2 · Bài 1–9</b>'
+      + '<p>生词 300 · 新词 245 · 语法 33 · 已掌握 ' + masteredCount() + ' / 245 新词<br>75 个 A1 旧词标「复习」，不重复计数；与河大 A1、扩展课程分开统计</p>'
+      + '<div class="va-a2-actions"><button type="button" class="va-a2-btn" id="a2Back">‹ 河大 A1</button>'
+      + '<button type="button" class="va-a2-btn pri" id="a2QuizBtn">练一轮（10 题）</button></div></div>';
+  }
+  function renderQuiz(stage){
+    var q = quiz.list[quiz.i];
+    var html = segHtml() + headHtml()
+      + '<div class="va-a2-sect">第 ' + (quiz.i+1) + ' / ' + quiz.list.length + ' 题 · Bài ' + q.l + '</div>'
+      + '<p style="font-size:15px;color:var(--ink2)">「' + esc(q.zh) + '」用越南语怎么说？</p>'
+      + q.opts.map(function(o,idx){
+          var cls = 'va-a2-opt';
+          if(quiz.picked !== null){ if(o === q.vi) cls += ' ok'; else if(idx === quiz.picked) cls += ' bad'; }
+          return '<button type="button" class="' + cls + '" data-a2opt="' + idx + '"' + (quiz.picked!==null?' disabled':'') + ' lang="vi">' + esc(o) + '</button>';
+        }).join('')
+      + (quiz.picked !== null
+          ? '<p style="font-size:14.5px;color:var(--ink)">' + (quiz.pickedOk ? '答对了。' : '答错了，正确是 <b lang="vi">' + esc(q.vi) + '</b>。') + '</p>'
+            + '<div class="va-a2-actions"><button type="button" class="va-a2-btn pri" id="a2Next">' + (quiz.i+1 < quiz.list.length ? '下一题' : '看结果') + '</button></div>'
+          : '')
+      + '<div class="va-a2-note">河大 A2 · Bài 1–9 · 独立进度，不写入河大 A1 与扩展课程记录</div>';
+    stage.innerHTML = html;
+    wireCommon(stage);
+    stage.querySelectorAll('[data-a2opt]').forEach(function(b){
+      b.onclick = function(){
+        var idx = +b.dataset.a2opt;
+        quiz.picked = idx; quiz.pickedOk = (q.opts[idx] === q.vi);
+        var p = prog(); p.answered = (p.answered||0)+1;
+        if(quiz.pickedOk){ p.correct = (p.correct||0)+1; quiz.score++; p.mastered = p.mastered||{}; p.mastered[q.l+'|'+q.vi] = 1; }
+        saveProg(p);
+        renderA2();
+      };
+    });
+    var nx = document.getElementById('a2Next');
+    if(nx) nx.onclick = function(){
+      if(quiz.i+1 < quiz.list.length){ quiz.i++; quiz.picked = null; renderA2(); }
+      else { quiz.done = true; renderA2(); }
+      window.scrollTo(0,0);
+    };
+  }
+  function renderDone(stage){
+    stage.innerHTML = segHtml() + headHtml()
+      + '<div class="va-a2-sect">本轮结果</div>'
+      + '<p style="font-size:16px;color:var(--ink)">答对 ' + quiz.score + ' / ' + quiz.list.length + ' 题 · A2 新词已掌握累计 ' + masteredCount() + ' / 245 词</p>'
+      + '<div class="va-a2-actions"><button type="button" class="va-a2-btn pri" id="a2Again">再练一轮</button>'
+      + '<button type="button" class="va-a2-btn" id="a2ToList">回到生词列表</button></div>'
+      + '<div class="va-a2-note">河大 A2 · Bài 1–9 · 独立进度，不写入河大 A1 与扩展课程记录</div>';
+    wireCommon(stage);
+    document.getElementById('a2Again').onclick = startQuiz;
+    document.getElementById('a2ToList').onclick = function(){ quiz = null; renderA2(); window.scrollTo(0,0); };
+  }
+  function startQuiz(){
+    var pool = QUIZ_POOL.map(function(w){ return {l:w[0], vi:w[1], zh:w[2]}; });
+    var shuffled = pool.slice().sort(function(){ return Math.random()-0.5; });
+    var list = shuffled.slice(0,10).map(function(q){
+      var opts = [q.vi];
+      var rest = shuffled.filter(function(x){ return x.vi !== q.vi; });
+      for(var i=0;i<3;i++) opts.push(rest[i].vi);
+      opts.sort(function(){ return Math.random()-0.5; });
+      return {l:q.l, vi:q.vi, zh:q.zh, opts:opts};
+    });
+    quiz = {list:list, i:0, picked:null, pickedOk:false, score:0, done:false};
+    renderA2(); window.scrollTo(0,0);
+  }
+  function wireCommon(stage){
+    var bseg = document.getElementById('bookSubSeg');
+    if(bseg) bseg.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){
+        a2Mode = false; quiz = null;
+        if(bookSubTab !== b.dataset.bs){ bookSubTab = b.dataset.bs; if(typeof renderChips==='function') renderChips(); }
+        renderVocabList();
+      };
+    });
+    var back = document.getElementById('a2Back');
+    if(back) back.onclick = function(){ a2Mode = false; quiz = null; renderVocabList(); window.scrollTo(0,0); };
+    var qb = document.getElementById('a2QuizBtn');
+    if(qb) qb.onclick = startQuiz;
+  }
+  function renderA2(){
+    var stage = document.getElementById('stage');
+    if(!stage) return;
+    var mb = document.getElementById('mainbtn'); if(mb) mb.style.display = 'none';
+    var pb = document.getElementById('pbar'); if(pb) pb.style.width = '0%';
+    var ln = document.getElementById('lessonName'); if(ln) ln.textContent = '词书 · 河大 A2';
+    var kicker = document.getElementById('kicker'); if(kicker) kicker.textContent = '河内大学 A2 · 独立板块 · Bài 1–9';
+    var prompt = document.getElementById('prompt'); if(prompt) prompt.textContent = '河大 A2 生词 300 词 · 语法 33 点';
+    var sub = document.getElementById('sub'); if(sub) sub.textContent = '与河大 A1、扩展课程分开统计';
+    if(quiz && quiz.done){ renderDone(stage); return; }
+    if(quiz){ renderQuiz(stage); return; }
+    var chips = LESSONS.map(function(L){
+      return '<button type="button" class="va-cat-chip ' + (sel===L.n && !query ? 'on':'') + '" data-a2l="' + L.n + '">Bài ' + L.n + (L.n===6?' 复习':'') + '<span class="va-cnt">' + L.words.length + '</span></button>';
+    }).join('');
+    var body = '';
+    if(query){
+      var fq = fold(query), hits = [];
+      LESSONS.forEach(function(L){ L.words.forEach(function(w){
+        if(w[1].indexOf(query) >= 0 || fold(w[0]).indexOf(fq) >= 0) hits.push([L.n, w]);
+      }); });
+      body = '<div class="va-a2-sect">搜索「' + esc(query) + '」· ' + hits.length + ' 个结果</div>'
+        + (hits.length ? hits.map(function(h){ return rowHtml(h[0], h[1], true); }).join('')
+                       : '<p style="color:var(--ink2);font-size:14px">河大 A2 里没找到这个词。</p>');
+    } else {
+      var L = LESSONS[sel-1];
+      body = '<div class="va-a2-sect">Bài ' + L.n + '. <span lang="vi">' + esc(L.vi) + '</span>（' + esc(L.zh) + '）· ' + L.words.length + ' 词（新词 ' + NEW_PER_LESSON[L.n-1] + ' · 复习 ' + OLD_PER_LESSON[L.n-1] + '）</div>'
+        + L.words.map(function(w){ return rowHtml(L.n, w, false); }).join('')
+        + '<div class="va-a2-sect">Bài ' + L.n + ' 语法' + (L.grammar.length ? '（' + L.grammar.length + ' 个）' : '') + '</div>'
+        + (L.grammar.length
+            ? L.grammar.map(function(g,idx){ return '<div class="va-a2-gram">' + (idx+1) + '. ' + mdLite(g) + '</div>'; }).join('')
+            : '<div class="va-a2-gram">复习课：本课无新语法，复习 Bài 1–5 的语法点。</div>');
+    }
+    stage.innerHTML = segHtml() + headHtml()
+      + '<div class="va-sticky-search"><div class="va-search-box">'
+      + '<input id="a2SearchIn" class="va-search-input" placeholder="搜河大 A2 生词（中文 / 越南语）" value="' + esc(query) + '" autocomplete="off">'
+      + '<button type="button" class="va-search-clr" id="a2SearchClr" ' + (query?'':'hidden') + '>清空</button>'
+      + '</div><div class="va-cat-row">' + chips + '</div></div>'
+      + body
+      + '<div class="va-a2-note">河大 A2 上半册 Bài 1–9 · 生词 300（新词 245 · A1 复习 75）· 语法 33<br>与河大 A1、扩展课程分开统计</div>';
+    wireCommon(stage);
+    var inp = document.getElementById('a2SearchIn');
+    if(inp) inp.oninput = function(){
+      var pos = inp.selectionStart; query = inp.value; renderA2();
+      var n = document.getElementById('a2SearchIn');
+      if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} }
+    };
+    var clr = document.getElementById('a2SearchClr');
+    if(clr) clr.onclick = function(){ query=''; renderA2(); };
+    stage.querySelectorAll('[data-a2l]').forEach(function(b){
+      b.onclick = function(){ sel = +b.dataset.a2l; query=''; renderA2(); window.scrollTo(0,0); };
+    });
+  }
+  window.__vaOpenHanuA2 = function(){ a2Mode = true; quiz = null; renderA2(); window.scrollTo(0,0); };
+  if(typeof window.renderVocabList === 'function'){
+    var origRender = window.renderVocabList;
+    window.renderVocabList = function(){
+      if(a2Mode && bookSubTab === 'vocab'){ renderA2(); return; }
+      var r = origRender.apply(this, arguments);
+      if(bookSubTab === 'vocab'){
+        var stage = document.getElementById('stage');
+        var seg = document.getElementById('bookSubSeg');
+        if(stage && seg && !document.getElementById('vaA2Entry')){
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.id = 'vaA2Entry'; btn.className = 'va-a2-entry';
+          btn.innerHTML = '<span class="t"><b>河大 A2 · Bài 1–9</b><span>生词 300（新词 245）· 语法 33 · 已掌握 ' + masteredCount() + ' / 245（与 A1、扩展分开统计）</span></span><span class="arr">›</span>';
+          btn.onclick = function(){ window.__vaOpenHanuA2(); };
+          seg.insertAdjacentElement('afterend', btn);
+        }
+      }
+      return r;
+    };
+  }
+})();
+</script>
+<!-- VA_HANU_A2_END -->
+
 </body>
 </html>
