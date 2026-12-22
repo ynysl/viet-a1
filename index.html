@@ -16148,7 +16148,16 @@ body.va-home-view .vh-sheet-desc{
     var clr = document.getElementById('a2SearchClr');
     if(clr) clr.onclick = function(){ query=''; renderA2(); };
     stage.querySelectorAll('[data-a2l]').forEach(function(b){
-      b.onclick = function(){ sel = +b.dataset.a2l; query=''; renderA2(); window.scrollTo(0,0); };
+      b.onclick = function(){ sel = +b.dataset.a2l; query=''; renderA2();
+        var sect = document.querySelector('#stage .va-a2-sect');
+        var sticky = document.querySelector('#stage .va-sticky-search');
+        if(sect){
+          var topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--va-top-h')) || 56;
+          var stickyH = sticky ? sticky.offsetHeight : 0;
+          var y = Math.max(0, window.scrollY + sect.getBoundingClientRect().top - topH - stickyH - 8);
+          window.scrollTo(0, y);
+        }
+      };
     });
   }
   window.__vaOpenHanuA2 = function(){ a2Mode = true; quiz = null; renderA2(); window.scrollTo(0,0); };
